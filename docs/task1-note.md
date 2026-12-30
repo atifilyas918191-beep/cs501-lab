@@ -1,0 +1,3 @@
+# Task 1 note
+
+I built a deliberately vulnerable lending app with a web login, borrower records and a JSON API, using 500 generated borrowers. I committed the scope statement first, to set what could be tested before building anything. The app runs on an internal Docker network and couldn't reach the internet when I tested it. An Nginx gateway publishes it only on 127.0.0.1, although the gateway itself is also on a normal network. I tested restore by creating a temporary user, restoring the snapshot and confirming its login returned 401. One problem I hit was that `app.py` contained the `seed.py` code, so the container exited without an error. I found this by checking the file's length and last lines.
