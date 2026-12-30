@@ -1,0 +1,20 @@
+name: cs501
+services:
+  app:
+    build: ./app
+    image: cs501-app:lab
+    container_name: cs501-app
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes: ["./data:/data"]
+    networks: [labnet]
+  gateway:
+    image: nginx:1.27-alpine
+    container_name: cs501-gateway
+    ports: ["127.0.0.1:8080:80"]
+    volumes: ["./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    networks: [labnet, edge]
+    depends_on: [app]
+networks:
+  labnet:
+    internal: true
+  edge: {}
